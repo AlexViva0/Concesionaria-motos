@@ -2,13 +2,15 @@ package mx.edu.tlaxiaco.api.config;
 
 import mx.edu.tlaxiaco.api.model.Marca;
 import mx.edu.tlaxiaco.api.model.Moto;
+import mx.edu.tlaxiaco.api.model.Usuario;
 import mx.edu.tlaxiaco.api.repository.MarcaRepository;
 import mx.edu.tlaxiaco.api.repository.MotoRepository;
+import mx.edu.tlaxiaco.api.repository.UsuarioRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 /**
- * Llena la base con marcas y motos de ejemplo al arrancar la API.
+ * Llena la base con usuarios, marcas y motos de ejemplo al arrancar la API.
  * Solo agrega lo que falta: si la marca o la moto ya existen, no las duplica.
  */
 @Component
@@ -16,14 +18,19 @@ public class DatosIniciales implements CommandLineRunner {
 
     private final MarcaRepository marcas;
     private final MotoRepository motos;
+    private final UsuarioRepository usuarios;
 
-    public DatosIniciales(MarcaRepository marcas, MotoRepository motos) {
+    public DatosIniciales(MarcaRepository marcas, MotoRepository motos, UsuarioRepository usuarios) {
         this.marcas = marcas;
         this.motos = motos;
+        this.usuarios = usuarios;
     }
 
     @Override
     public void run(String... args) {
+        usuario("Administrador", "admin@motos.com", "admin123", "ADMIN");
+        usuario("Cliente de prueba", "cliente@motos.com", "cliente123", "CLIENTE");
+
         Marca yamaha = marca("Yamaha", "Japón");
         Marca italika = marca("Italika", "México");
         Marca honda = marca("Honda", "Japón");
@@ -65,6 +72,18 @@ public class DatosIniciales implements CommandLineRunner {
                 "Naked agresiva y ágil, con el color naranja de KTM y tablero TFT a color.");
         moto(bmw, "R 1300 GS", 2025, 1300, 145, 539900, 1, "Aventura", "bmw_r1300gs.png",
                 "La moto de aventura más famosa: motor bóxer, cómoda para viajes largos en cualquier camino.");
+    }
+
+    private void usuario(String nombre, String correo, String contrasena, String rol) {
+        if (usuarios.existsByCorreo(correo)) {
+            return;
+        }
+        Usuario usuario = new Usuario();
+        usuario.setNombre(nombre);
+        usuario.setCorreo(correo);
+        usuario.setContrasena(Cifrado.sha256(contrasena));
+        usuario.setRol(rol);
+        usuarios.save(usuario);
     }
 
     private Marca marca(String nombre, String pais) {
