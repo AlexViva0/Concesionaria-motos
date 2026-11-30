@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
-import 'pantallas/pantalla_motos.dart';
+import 'pantallas/pantalla_login.dart';
+import 'pantallas/pantalla_principal.dart';
+import 'servicios/sesion.dart';
+import 'tema/tema_app.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Fechas en español y la sesión guardada en el teléfono.
+  await initializeDateFormatting('es_MX');
+  await Sesion.instancia.cargar();
   runApp(const ConcesionariaApp());
 }
 
@@ -11,14 +19,23 @@ class ConcesionariaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Concesionaria de motos',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.red),
-        useMaterial3: true,
-      ),
-      home: const PantallaMotos(),
+    // Escucha la sesión: si alguien inicia o cierra sesión, o cambia el tema,
+    // la app se vuelve a dibujar sola.
+    return ListenableBuilder(
+      listenable: Sesion.instancia,
+      builder: (context, _) {
+        final sesion = Sesion.instancia;
+        return MaterialApp(
+          title: 'MotoTlaxiaco',
+          debugShowCheckedModeBanner: false,
+          theme: TemaApp.claro(),
+          darkTheme: TemaApp.oscuro(),
+          themeMode: sesion.modoOscuro ? ThemeMode.dark : ThemeMode.light,
+          home: sesion.usuario == null
+              ? const PantallaLogin()
+              : PantallaPrincipal(key: ValueKey(sesion.usuario!.id)),
+        );
+      },
     );
   }
 }

@@ -34,9 +34,8 @@ class BotonFavorito extends StatelessWidget {
           tooltip: favorito ? 'Quitar de favoritos' : 'Agregar a favoritos',
           style: conFondo
               ? IconButton.styleFrom(
-                  backgroundColor: Theme.of(
-                    context,
-                  ).colorScheme.surface.withValues(alpha: 0.85),
+                  backgroundColor: Theme.of(context).colorScheme.surface
+                      .withValues(alpha: 0.85),
                 )
               : null,
           onPressed: () => _alternar(context),

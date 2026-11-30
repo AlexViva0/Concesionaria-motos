@@ -39,7 +39,8 @@ class _CampoTextoState extends State<CampoTexto> {
     if (widget.esNumero && num.tryParse(texto) == null) {
       return 'Escribe un número';
     }
-    if (widget.esCorreo && !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(texto)) {
+    if (widget.esCorreo &&
+        !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(texto)) {
       return 'Escribe un correo válido';
     }
     if (widget.esContrasena && texto.length < 6) {
