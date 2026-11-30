@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../modelos/moto.dart';
 import '../servicios/api_servicio.dart';
+import '../widgets/tarjeta_moto.dart';
+import '../widgets/vista_mensaje.dart';
 import 'pantalla_formulario_moto.dart';
 
 class PantallaMotos extends StatefulWidget {
@@ -87,44 +89,29 @@ class _PantallaMotosState extends State<PantallaMotos> {
             return const Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
-            return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text('No se pudo conectar con la API'),
-                  const SizedBox(height: 12),
-                  FilledButton(
-                    onPressed: _recargar,
-                    child: const Text('Reintentar'),
-                  ),
-                ],
-              ),
+            return VistaMensaje(
+              icono: Icons.wifi_off,
+              mensaje: 'No se pudo conectar con la API',
+              textoBoton: 'Reintentar',
+              alPresionar: _recargar,
             );
           }
           final motos = snapshot.data ?? [];
           if (motos.isEmpty) {
-            return const Center(child: Text('No hay motos registradas'));
+            return const VistaMensaje(
+              icono: Icons.two_wheeler,
+              mensaje: 'No hay motos registradas',
+            );
           }
           return ListView.builder(
             padding: const EdgeInsets.all(8),
             itemCount: motos.length,
             itemBuilder: (context, indice) {
               final moto = motos[indice];
-              return Card(
-                child: ListTile(
-                  leading: const CircleAvatar(child: Icon(Icons.two_wheeler)),
-                  title: Text('${moto.marca.nombre} ${moto.modelo}'),
-                  subtitle: Text(
-                    '${moto.anio} · ${moto.cilindrada} cc · '
-                    '\$${moto.precio.toStringAsFixed(0)} · '
-                    'Stock: ${moto.stock}',
-                  ),
-                  trailing: IconButton(
-                    icon: const Icon(Icons.delete_outline),
-                    onPressed: () => _eliminar(moto),
-                  ),
-                  onTap: () => _abrirFormulario(moto),
-                ),
+              return TarjetaMoto(
+                moto: moto,
+                alTocar: () => _abrirFormulario(moto),
+                alEliminar: () => _eliminar(moto),
               );
             },
           );

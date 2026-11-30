@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../modelos/marca.dart';
 import '../modelos/moto.dart';
 import '../servicios/api_servicio.dart';
+import '../widgets/campo_texto.dart';
+import '../widgets/vista_mensaje.dart';
 
 class PantallaFormularioMoto extends StatefulWidget {
   final Moto? moto;
@@ -68,13 +70,6 @@ class _PantallaFormularioMotoState extends State<PantallaFormularioMoto> {
     }
   }
 
-  String? _validarNumero(String? valor) {
-    if (valor == null || num.tryParse(valor) == null) {
-      return 'Escribe un número';
-    }
-    return null;
-  }
-
   Future<void> _guardar() async {
     if (!_formulario.currentState!.validate()) {
       return;
@@ -114,9 +109,12 @@ class _PantallaFormularioMotoState extends State<PantallaFormularioMoto> {
       body: _cargando
           ? const Center(child: CircularProgressIndicator())
           : _error != null
-          ? Center(child: Text(_error!))
+          ? VistaMensaje(icono: Icons.wifi_off, mensaje: _error!)
           : _marcas.isEmpty
-          ? const Center(child: Text('Primero registra una marca en la API'))
+          ? const VistaMensaje(
+              icono: Icons.info_outline,
+              mensaje: 'Primero registra una marca en la API',
+            )
           : Form(
               key: _formulario,
               child: ListView(
@@ -124,7 +122,10 @@ class _PantallaFormularioMotoState extends State<PantallaFormularioMoto> {
                 children: [
                   DropdownButtonFormField<int>(
                     initialValue: _marcaId,
-                    decoration: const InputDecoration(labelText: 'Marca'),
+                    decoration: const InputDecoration(
+                      labelText: 'Marca',
+                      border: OutlineInputBorder(),
+                    ),
                     items: _marcas
                         .map(
                           (marca) => DropdownMenuItem(
@@ -137,41 +138,29 @@ class _PantallaFormularioMotoState extends State<PantallaFormularioMoto> {
                     validator: (valor) =>
                         valor == null ? 'Elige una marca' : null,
                   ),
-                  TextFormField(
-                    controller: _modelo,
-                    decoration: const InputDecoration(labelText: 'Modelo'),
-                    validator: (valor) =>
-                        valor == null || valor.trim().isEmpty
-                        ? 'Escribe el modelo'
-                        : null,
+                  const SizedBox(height: 12),
+                  CampoTexto(controlador: _modelo, etiqueta: 'Modelo'),
+                  CampoTexto(
+                    controlador: _anio,
+                    etiqueta: 'Año',
+                    esNumero: true,
                   ),
-                  TextFormField(
-                    controller: _anio,
-                    decoration: const InputDecoration(labelText: 'Año'),
-                    keyboardType: TextInputType.number,
-                    validator: _validarNumero,
+                  CampoTexto(
+                    controlador: _cilindrada,
+                    etiqueta: 'Cilindrada (cc)',
+                    esNumero: true,
                   ),
-                  TextFormField(
-                    controller: _cilindrada,
-                    decoration: const InputDecoration(
-                      labelText: 'Cilindrada (cc)',
-                    ),
-                    keyboardType: TextInputType.number,
-                    validator: _validarNumero,
+                  CampoTexto(
+                    controlador: _precio,
+                    etiqueta: 'Precio',
+                    esNumero: true,
                   ),
-                  TextFormField(
-                    controller: _precio,
-                    decoration: const InputDecoration(labelText: 'Precio'),
-                    keyboardType: TextInputType.number,
-                    validator: _validarNumero,
+                  CampoTexto(
+                    controlador: _stock,
+                    etiqueta: 'Stock',
+                    esNumero: true,
                   ),
-                  TextFormField(
-                    controller: _stock,
-                    decoration: const InputDecoration(labelText: 'Stock'),
-                    keyboardType: TextInputType.number,
-                    validator: _validarNumero,
-                  ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 12),
                   FilledButton(
                     onPressed: _guardando ? null : _guardar,
                     child: Text(_guardando ? 'Guardando...' : 'Guardar'),
