@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'pantallas/pantalla_login.dart';
@@ -11,6 +12,13 @@ Future<void> main() async {
   // Fechas en español y la sesión guardada en el teléfono.
   await initializeDateFormatting('es_MX');
   await Sesion.instancia.cargar();
+  // Espera a que se descargue la tipografía Poppins antes de dibujar,
+  // para que los textos no cambien de tamaño al cargar.
+  await GoogleFonts.pendingFonts([
+    GoogleFonts.poppins(),
+    GoogleFonts.poppins(fontWeight: FontWeight.w600),
+    GoogleFonts.poppins(fontWeight: FontWeight.w700),
+  ]);
   runApp(const ConcesionariaApp());
 }
 
