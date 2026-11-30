@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../modelos/moto.dart';
+import '../utilidades/formato.dart';
+import 'imagen_moto.dart';
 
+/// Fila del inventario (pantalla del administrador).
 class TarjetaMoto extends StatelessWidget {
   final Moto moto;
   final VoidCallback alTocar;
@@ -17,12 +20,21 @@ class TarjetaMoto extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
+      margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(
-        leading: const CircleAvatar(child: Icon(Icons.two_wheeler)),
-        title: Text('${moto.marca.nombre} ${moto.modelo}'),
+        contentPadding: const EdgeInsets.fromLTRB(10, 6, 4, 6),
+        leading: SizedBox(
+          width: 72,
+          height: 48,
+          child: ImagenMoto(imagen: moto.imagen, radio: 10, tamanoIcono: 28),
+        ),
+        title: Text(
+          '${moto.marca.nombre} ${moto.modelo}',
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
         subtitle: Text(
           '${moto.anio} · ${moto.cilindrada} cc · '
-          '\$${moto.precio.toStringAsFixed(0)} · '
+          '${formatoPrecio(moto.precio)} · '
           'Stock: ${moto.stock}',
         ),
         trailing: IconButton(
