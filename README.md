@@ -98,7 +98,7 @@ Concesionaria-motos/
         ├── servicios/           ApiServicio y Sesion (estado compartido)
         ├── tema/                Tema claro y oscuro
         ├── utilidades/          Formato de precios y fechas
-        ├── widgets/             15 widgets propios
+        ├── widgets/             13 widgets propios
         └── pantallas/           Login, registro, catálogo, detalle, compra,
                                  recibo, favoritos, compras, perfil e inventario
 ```
