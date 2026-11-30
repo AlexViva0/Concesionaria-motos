@@ -9,7 +9,15 @@ import '../modelos/moto.dart';
 import '../modelos/usuario.dart';
 
 class ApiServicio {
-  static final String urlBase = Platform.isAndroid
+  // Dirección de la API. Al compilar el APK se puede indicar con
+  // --dart-define=API_URL=http://<ip-de-la-laptop>:8080
+  static const String _urlApi = String.fromEnvironment('API_URL');
+
+  // Si no se indicó, el emulador de Android ve a la laptop como 10.0.2.2
+  // y en Linux la API está en localhost.
+  static final String urlBase = _urlApi.isNotEmpty
+      ? '$_urlApi/api'
+      : Platform.isAndroid
       ? 'http://10.0.2.2:8080/api'
       : 'http://localhost:8080/api';
 
