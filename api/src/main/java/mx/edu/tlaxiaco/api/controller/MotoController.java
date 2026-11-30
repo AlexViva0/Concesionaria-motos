@@ -5,6 +5,8 @@ import java.util.Optional;
 
 import mx.edu.tlaxiaco.api.model.Marca;
 import mx.edu.tlaxiaco.api.model.Moto;
+import mx.edu.tlaxiaco.api.repository.CompraRepository;
+import mx.edu.tlaxiaco.api.repository.FavoritoRepository;
 import mx.edu.tlaxiaco.api.repository.MarcaRepository;
 import mx.edu.tlaxiaco.api.repository.MotoRepository;
 import org.springframework.http.HttpStatus;
@@ -24,10 +26,15 @@ public class MotoController {
 
     private final MotoRepository repositorio;
     private final MarcaRepository marcas;
+    private final FavoritoRepository favoritos;
+    private final CompraRepository compras;
 
-    public MotoController(MotoRepository repositorio, MarcaRepository marcas) {
+    public MotoController(MotoRepository repositorio, MarcaRepository marcas,
+            FavoritoRepository favoritos, CompraRepository compras) {
         this.repositorio = repositorio;
         this.marcas = marcas;
+        this.favoritos = favoritos;
+        this.compras = compras;
     }
 
     @GetMapping
@@ -68,6 +75,11 @@ public class MotoController {
         if (!repositorio.existsById(id)) {
             return ResponseEntity.notFound().build();
         }
+        // Una moto que ya se vendió no se borra, para no perder el historial de compras.
+        if (compras.existsByMotoId(id)) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+        favoritos.deleteAll(favoritos.findByMotoId(id));
         repositorio.deleteById(id);
         return ResponseEntity.noContent().build();
     }
