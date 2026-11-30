@@ -36,7 +36,7 @@ class PantallaPerfil extends StatelessWidget {
     final textos = Theme.of(context).textTheme;
     final iniciales = usuario.nombre
         .split(' ')
-        .where((parte) => parte.isNotEmpty)
+        .where((parte) => parte.length > 2)
         .take(2)
         .map((parte) => parte[0].toUpperCase())
         .join();

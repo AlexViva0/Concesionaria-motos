@@ -104,7 +104,7 @@ class _PantallaMotosState extends State<PantallaMotos> {
             );
           }
           return ListView.builder(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 88),
             itemCount: motos.length,
             itemBuilder: (context, indice) {
               final moto = motos[indice];
