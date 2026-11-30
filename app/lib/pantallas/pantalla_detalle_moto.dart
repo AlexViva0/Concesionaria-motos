@@ -24,6 +24,14 @@ class PantallaDetalleMoto extends StatelessWidget {
           SliverAppBar(
             pinned: true,
             expandedHeight: 260,
+            // Botón de regresar con fondo, para que se vea sobre cualquier foto.
+            leading: Padding(
+              padding: const EdgeInsets.all(8),
+              child: IconButton.filledTonal(
+                onPressed: () => Navigator.pop(context),
+                icon: const Icon(Icons.arrow_back),
+              ),
+            ),
             actions: [
               BotonFavorito(moto: moto),
               const SizedBox(width: 8),

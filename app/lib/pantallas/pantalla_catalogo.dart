@@ -80,6 +80,8 @@ class _PantallaCatalogoState extends State<PantallaCatalogo> {
   }
 
   Future<void> _abrirDetalle(Moto moto) async {
+    // Se quita el foco del buscador para que no vuelva a abrir el teclado.
+    FocusScope.of(context).unfocus();
     await Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => PantallaDetalleMoto(moto: moto)),
