@@ -1,5 +1,6 @@
 package mx.edu.tlaxiaco.api.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -29,6 +30,15 @@ public class Moto {
     private Double precio;
 
     private Integer stock;
+
+    private String tipo;
+
+    private Integer potencia;
+
+    @Column(length = 1000)
+    private String descripcion;
+
+    private String imagen;
 
     @ManyToOne
     @JoinColumn(name = "marca_id")
