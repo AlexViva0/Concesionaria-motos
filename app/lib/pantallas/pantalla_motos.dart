@@ -68,7 +68,7 @@ class _PantallaMotosState extends State<PantallaMotos> {
         return;
       }
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No se pudo eliminar la moto')),
+        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
       );
     }
   }
@@ -77,7 +77,7 @@ class _PantallaMotosState extends State<PantallaMotos> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Concesionaria de motos'),
+        title: const Text('Inventario'),
         actions: [
           IconButton(onPressed: _recargar, icon: const Icon(Icons.refresh)),
         ],
@@ -104,7 +104,7 @@ class _PantallaMotosState extends State<PantallaMotos> {
             );
           }
           return ListView.builder(
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(16),
             itemCount: motos.length,
             itemBuilder: (context, indice) {
               final moto = motos[indice];
