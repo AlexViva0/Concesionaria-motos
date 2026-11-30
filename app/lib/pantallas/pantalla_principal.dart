@@ -19,8 +19,15 @@ class PantallaPrincipal extends StatefulWidget {
 class _PantallaPrincipalState extends State<PantallaPrincipal> {
   int _indice = 0;
 
+  // La pantalla escucha a la Sesion: al agregar o quitar un favorito
+  // se vuelve a dibujar y el contador de la barra cambia.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Sesion.instancia,
+    builder: (context, _) => _construir(),
+  );
+
+  Widget _construir() {
     final esAdmin = Sesion.instancia.usuario?.esAdmin ?? false;
     final secciones = <(Widget, NavigationDestination)>[
       (
@@ -33,9 +40,9 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
       ),
       (
         const PantallaFavoritos(),
-        const NavigationDestination(
-          icon: Icon(Icons.favorite_outline),
-          selectedIcon: Icon(Icons.favorite),
+        NavigationDestination(
+          icon: _conContador(const Icon(Icons.favorite_outline)),
+          selectedIcon: _conContador(const Icon(Icons.favorite)),
           label: 'Favoritos',
         ),
       ),
@@ -74,6 +81,17 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
         onDestinationSelected: (indice) => setState(() => _indice = indice),
         destinations: [for (final seccion in secciones) seccion.$2],
       ),
+    );
+  }
+
+  /// Círculo verde con el número de favoritos; se oculta si no hay ninguno.
+  Widget _conContador(Widget icono) {
+    final total = Sesion.instancia.favoritos.length;
+    return Badge(
+      isLabelVisible: total > 0,
+      backgroundColor: Colors.green,
+      label: Text('$total'),
+      child: icono,
     );
   }
 }
